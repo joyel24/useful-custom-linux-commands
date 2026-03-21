@@ -1,11 +1,12 @@
 #!/bin/bash
-
-sudo dellfan disable 0
+TEMP_STEP1=60
+TEMP_STEP2=76
 DISABLE_BIOS=0
 SPEED=0
 ATTEMPTS_TO_TURN_ON=0
 MIN_ATTEMPTS=4
 
+sudo dellfan disable 0
 while true
 do
 
@@ -27,7 +28,7 @@ do
 
     echo $temp
     echo attemts $ATTEMPTS_TO_TURN_ON -- speed $SPEED -- disable $DISABLE_BIOS
-    if [ $temp -lt 60 ]
+    if [ $temp -lt $TEMP_STEP1 ]
     then
         ATTEMPTS_TO_TURN_ON=0
         if [ $DISABLE_BIOS -ne 0 ]
@@ -36,7 +37,7 @@ do
             DISABLE_BIOS=0
             SPEED=0
         fi
-    elif [ $temp -lt 77 ]
+    elif [ $temp -lt $TEMP_STEP2 ]
     then
         ATTEMPTS_TO_TURN_ON=$((ATTEMPTS_TO_TURN_ON+1))
         if [ $DISABLE_BIOS -ne 1 ] && [ $ATTEMPTS_TO_TURN_ON -gt $MIN_ATTEMPTS ]
@@ -50,7 +51,7 @@ do
             sudo dellfan 1
         fi
     else
-        ATTEMPTS_TO_TURN_ON=$(($MIN_ATTEMPTS-1)
+        ATTEMPTS_TO_TURN_ON=$(($MIN_ATTEMPTS-1))
         if [ $DISABLE_BIOS -ne 1 ]
         then
             DISABLE_BIOS=1
