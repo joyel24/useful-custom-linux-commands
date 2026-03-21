@@ -6,8 +6,24 @@ SPEED=0
 
 while true
 do
-    temp=`expr $(cat /sys/class/thermal/thermal_zone10/temp | awk '{print $1/1000}')`
-    echo ; echo $temp
+
+    #temp=`expr $(cat /sys/class/thermal/thermal_zone10/temp | awk '{print $1/1000}')`
+    dir=/sys/class/thermal
+    for zone in `find $dir -name thermal_zone* -exec basename {} \; `
+    do
+        type=$(</$dir/$zone/type)
+        temp=$(<$dir/$zone/temp)
+        if  [[ "$type" =~ x86_pkg_temp ]]
+        then
+            if [ ! -z $temp ]; then
+            temp=${temp:0:2}
+            printf "%s : %s -> " $type $temp
+            break
+            fi
+        fi
+    done
+
+    echo $temp
     if [ $temp -lt 57 ]
     then
         if [ $DISABLE_BIOS -ne 0 ]
@@ -42,6 +58,7 @@ do
         fi
     fi
     sleep 5
+    echo -- -- --
 done
 
 #sudo dellfan disable 0
