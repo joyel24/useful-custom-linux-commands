@@ -1,0 +1,47 @@
+#!/bin/bash
+
+sudo dellfan disable 0
+DISABLE_BIOS=0
+SPEED=0
+
+while true
+do
+    temp=`expr $(cat /sys/class/thermal/thermal_zone10/temp | awk '{print $1/1000}')`
+    echo ; echo $temp
+    if [ $temp -lt 57 ]
+    then
+        if [ $DISABLE_BIOS -ne 0 ]
+        then
+            sudo dellfan disable 0
+            DISABLE_BIOS=0
+            SPEED=0
+        fi
+    elif [ $temp -lt 65 ]
+    then
+        if [ $DISABLE_BIOS -ne 1 ]
+        then
+            DISABLE_BIOS=1
+            sudo dellfan disable 1
+        fi
+        if [ $SPEED -ne 1 ]
+        then
+            SPEED=1
+            sudo dellfan 1
+        fi
+    else
+        if [ $DISABLE_BIOS -ne 1 ]
+        then
+            DISABLE_BIOS=1
+            sudo dellfan disable 1
+        fi
+        if [ $SPEED -ne 2 ]
+
+        then
+            SPEED=2
+            sudo dellfan 2
+        fi
+    fi
+    sleep 5
+done
+
+#sudo dellfan disable 0
