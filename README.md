@@ -50,6 +50,6 @@ default via 192.168.1.1 dev wlp0s29f7u1u2 proto dhcp src 192.168.1.64 metric 600
 192.168.1.0/24 dev wlp0s29f7u1u2 proto kernel scope link src 192.168.1.64 metric 600
 ```
 
-NOTES
-Useful example "multicat" lol:
-cat /sys/module/amdgpu/parameters/{sched_policy,bc250_tlb_flush_type,bc250_gfx_queues,vm_update_mode}
+# NOTES
+Useful example "multicat" lol:<br>
+`cat /sys/module/amdgpu/parameters/{sched_policy,bc250_tlb_flush_type,bc250_gfx_queues,vm_update_mode}`
